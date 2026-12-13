@@ -1,16 +1,12 @@
-# Examples
+#+TITLE: Examples
+A cookbook of =cl-cowsay= usage, from the command line and as a library. See the [[file:../reference/cli.org][CLI reference]] for every flag and the [[file:../reference/api.org][API reference]] for the full =cl-cowsay:write-say= signature.
 
-A cookbook of `cl-cowsay` usage, from the command line and as a library.
-See the [CLI reference](../reference/cli.md) for every flag and the
-[API reference](../reference/api.md) for the full `cl-cowsay:write-say` signature.
-
-## Speech vs. thought bubbles
-
-```sh
+* Speech vs. thought bubbles
+#+begin_src sh
 cl-cowsay "hi"
-```
+#+end_src
 
-```text
+#+begin_src text
  ____
 | hi |
  ----
@@ -18,13 +14,13 @@ cl-cowsay "hi"
          \  (oo)
             (__)
              u  u
-```
+#+end_src
 
-```sh
+#+begin_src sh
 cl-cowsay --think -c robot "Beep boop."
-```
+#+end_src
 
-```text
+#+begin_src text
  ____________
 : Beep boop. :
  ------------
@@ -33,23 +29,18 @@ cl-cowsay --think -c robot "Beep boop."
           o |oo |
             '--|-|--'
                |_|
-```
+#+end_src
 
-Speech bubbles use `|` sides and a `\` connector; thought bubbles use `:`
-sides and an `o` connector, so the two are visually distinct even without
-reading the message itself.
+Speech bubbles use =|= sides and a =\= connector; thought bubbles use =:= sides and an =o= connector, so the two are visually distinct even without reading the message itself.
 
-## Eyes presets
+* Eyes presets
+=--eyes-preset= / =-E= is a shortcut for the classic =cowsay= eyes; an explicit =--eyes= always overrides it when both are given (see [[file:../reference/api.org::*=eyes-preset-string=][=eyes-preset-string=]]).
 
-`--eyes-preset`/`-E` is a shortcut for the classic `cowsay` eyes; an explicit
-`--eyes` always overrides it when both are given (see
-[`eyes-preset-string`](../reference/api.md#eyes-preset-string)).
-
-```sh
+#+begin_src sh
 cl-cowsay -E dead "Oh no"
-```
+#+end_src
 
-```text
+#+begin_src text
  _______
 | Oh no |
  -------
@@ -57,18 +48,16 @@ cl-cowsay -E dead "Oh no"
          \  (XX)
             (__)
              u  u
-```
+#+end_src
 
-## Word-wrap vs. `--no-wrap`
+* Word-wrap vs. =--no-wrap=
+By default, =cl-cowsay= wraps the message to =--width= columns (40 by default):
 
-By default, `cl-cowsay` wraps the message to `--width` columns (40 by
-default):
-
-```sh
+#+begin_src sh
 cl-cowsay -w 10 "hello world"
-```
+#+end_src
 
-```text
+#+begin_src text
  _______
 | hello |
 | world |
@@ -77,16 +66,15 @@ cl-cowsay -w 10 "hello world"
          \  (oo)
             (__)
              u  u
-```
+#+end_src
 
-`--no-wrap`/`-n` disables that -- the message stays on one line regardless
-of `--width`, and only its own embedded newlines still break it:
+=--no-wrap= / =-n= disables that -- the message stays on one line regardless of =--width=, and only its own embedded newlines still break it:
 
-```sh
+#+begin_src sh
 cl-cowsay -w 10 -n "hello world"
-```
+#+end_src
 
-```text
+#+begin_src text
  _____________
 | hello world |
  -------------
@@ -94,34 +82,29 @@ cl-cowsay -w 10 -n "hello world"
          \  (oo)
             (__)
              u  u
-```
+#+end_src
 
-## Picking a character
-
-```sh
+* Picking a character
+#+begin_src sh
 cl-cowsay -l                # list every built-in character name
 cl-cowsay -c dragon "Roar!" # pick one explicitly
 cl-cowsay -r "Surprise me!" # let cl-cowsay pick one at random
-```
+#+end_src
 
-See the [character gallery](characters.md) for what all 29 look like.
+See the [[file:characters.org][character gallery]] for what all 29 look like.
 
-## Shell completion
+* Shell completion
+=--completion= prints a completion script for the named shell, generated from the same option spec =--help= uses:
 
-`--completion` prints a completion script for the named shell, generated
-from the same option spec `--help` uses:
-
-```sh
+#+begin_src sh
 eval "$(cl-cowsay --completion bash)"   # current bash session
 source <(cl-cowsay --completion zsh)    # current zsh session
-```
+#+end_src
 
-See the [CLI reference](../reference/cli.md#shell-completion) for every
-supported shell.
+See the [[file:../reference/cli.org::*Shell completion][CLI reference]] for every supported shell.
 
-## Shell one-liners
-
-```sh
+* Shell one-liners
+#+begin_src sh
 # Pipe a message in from standard input.
 echo "piped in" | cl-cowsay
 
@@ -130,11 +113,10 @@ git log -1 --pretty=%s | cl-cowsay -c cat
 
 # Whatever fortune(6) prints, from a random built-in character.
 fortune | cl-cowsay -r --think
-```
+#+end_src
 
-## As a library
-
-```lisp
+* As a library
+#+begin_src lisp
 (asdf:load-system "cl-cowsay")
 
 (cl-cowsay:write-say "Hello, nerima-lisp!" *standard-output*)
@@ -155,4 +137,4 @@ fortune | cl-cowsay -r --think
 
 (cl-cowsay:list-characters)   ; => ("alien" "bat" "bear" ... "wolf")
 (cl-cowsay:list-eye-presets)  ; => ("borg" "dead" "greedy" ...)
-```
+#+end_src

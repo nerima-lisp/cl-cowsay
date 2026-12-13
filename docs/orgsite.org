@@ -1,0 +1,13 @@
+#+TITLE: cl-cowsay
+#+DESCRIPTION: A one-shot ASCII-art talking-animal message tool for SBCL.
+#+SITE_URL: https://nerima-lisp.github.io/cl-cowsay/
+#+REPO_URL: https://github.com/nerima-lisp/cl-cowsay
+
+- [[file:src/index.org][Home]]
+- [[file:src/getting-started.org][Getting Started]]
+- Guide
+  - [[file:src/guide/characters.org][Character gallery]]
+  - [[file:src/guide/examples.org][Examples]]
+- Reference
+  - [[file:src/reference/api.org][API]]
+  - [[file:src/reference/cli.org][CLI]]

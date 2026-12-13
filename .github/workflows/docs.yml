@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths:
       - "docs/**"
-      - "README.md"
+      - "README.org"
       - "cl-cowsay.asd"
       - "src/**"
       - "flake.nix"

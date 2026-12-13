@@ -1,19 +1,12 @@
-# Character Gallery
+#+TITLE: Character Gallery
+Every built-in character =cl-cowsay= ships, rendered with =cl-cowsay -c NAME "Hi!"= -- default eyes (=oo=), no tongue, speech-bubble mode. Run =cl-cowsay -l= to print this same list of names from the command line, or =cl-cowsay -r "..."= to let it pick one for you.
 
-Every built-in character `cl-cowsay` ships, rendered with `cl-cowsay -c NAME
-"Hi!"` -- default eyes (`oo`), no tongue, speech-bubble mode. Run
-`cl-cowsay -l` to print this same list of names from the command line, or
-`cl-cowsay -r "..."` to let it pick one for you.
+All 29 are original ASCII art written for this project; none is copied from, or a rendering of, upstream =cowsay='s =.cow= files.
 
-All 29 are original ASCII art written for this project; none is copied from,
-or a rendering of, upstream `cowsay`'s `.cow` files.
+* cow
+The default. Ears, a two-character eyes slot, a body that can carry a tongue, and two hoof legs.
 
-## cow
-
-The default. Ears, a two-character eyes slot, a body that can carry a
-tongue, and two hoof legs.
-
-```text
+#+begin_src text
  _____
 | Hi! |
  -----
@@ -21,13 +14,12 @@ tongue, and two hoof legs.
          \  (oo)
             (__)
              u  u
-```
+#+end_src
 
-## cat
-
+* cat
 Whiskers, an eyes slot between them, and a tongue slot at the mouth.
 
-```text
+#+begin_src text
  _____
 | Hi! |
  -----
@@ -35,13 +27,12 @@ Whiskers, an eyes slot between them, and a tongue slot at the mouth.
         \  (oo )
               ><
              /     \
-```
+#+end_src
 
-## robot
-
+* robot
 A boxy head with an eyes/tongue display panel and an antenna.
 
-```text
+#+begin_src text
  _____
 | Hi! |
  -----
@@ -50,13 +41,12 @@ A boxy head with an eyes/tongue display panel and an antenna.
           \ |oo |
             '--|-|--'
                |_|
-```
+#+end_src
 
-## ghost
-
+* ghost
 A wavy-bottomed sheet with a face; the tongue shows as a small mouth mark.
 
-```text
+#+begin_src text
  _____
 | Hi! |
  -----
@@ -64,13 +54,12 @@ A wavy-bottomed sheet with a face; the tongue shows as a small mouth mark.
          \  (oo)
              )      (
             ^  ^  ^  ^
-```
+#+end_src
 
-## dragon
-
+* dragon
 A long-necked, horned reptile; the tongue flickers at the jaw.
 
-```text
+#+begin_src text
  _____
 | Hi! |
  -----
@@ -78,13 +67,12 @@ A long-necked, horned reptile; the tongue flickers at the jaw.
          \  <oo>
              (__)~
              ^^  ^^
-```
+#+end_src
 
-## penguin
-
+* penguin
 A round-bellied bird with stubby flippers; the tongue is the beak's edge.
 
-```text
+#+begin_src text
  _____
 | Hi! |
  -----
@@ -92,13 +80,12 @@ A round-bellied bird with stubby flippers; the tongue is the beak's edge.
          \  (oo)
              /||\
              '  '
-```
+#+end_src
 
-## fox
+* fox
+Pointed ears and a trailing tail flourish distinguish it from =cat=.
 
-Pointed ears and a trailing tail flourish distinguish it from `cat`.
-
-```text
+#+begin_src text
  _____
 | Hi! |
  -----
@@ -106,13 +93,12 @@ Pointed ears and a trailing tail flourish distinguish it from `cat`.
          \  (oo )
               ><   ,
             /      \--<
-```
+#+end_src
 
-## owl
-
+* owl
 A round-headed bird with big eyes and a tucked beak.
 
-```text
+#+begin_src text
  _____
 | Hi! |
  -----
@@ -120,13 +106,12 @@ A round-headed bird with big eyes and a tucked beak.
          \  (oo)
               ()
              ^     ^
-```
+#+end_src
 
-## bear
-
+* bear
 Small rounded ears and a stocky build.
 
-```text
+#+begin_src text
  _____
 | Hi! |
  -----
@@ -134,13 +119,12 @@ Small rounded ears and a stocky build.
          \  (oo )
              (__)
              u    u
-```
+#+end_src
 
-## rabbit
-
+* rabbit
 Long upright ears; the tongue shows as the nose mark.
 
-```text
+#+begin_src text
  _____
 | Hi! |
  -----
@@ -148,13 +132,12 @@ Long upright ears; the tongue shows as the nose mark.
          \  (oo )
              (")(")
              ^    ^
-```
+#+end_src
 
-## mouse
-
+* mouse
 Small round ears and a curling tail flourish.
 
-```text
+#+begin_src text
  _____
 | Hi! |
  -----
@@ -162,26 +145,24 @@ Small round ears and a curling tail flourish.
          \  (oo)~
              (__)
               u  u
-```
+#+end_src
 
-## snake
-
+* snake
 No limbs, just a long curved body and a forked-tongue flick.
 
-```text
+#+begin_src text
  _____
 | Hi! |
  -----
         \   ~~^~~
          \  <oo>
            \_________/
-```
+#+end_src
 
-## alien
-
+* alien
 A featureless dome head with a small oval mouth.
 
-```text
+#+begin_src text
  _____
 | Hi! |
  -----
@@ -189,13 +170,12 @@ A featureless dome head with a small oval mouth.
          \  ( oo )
              (  )
              '-...-'
-```
+#+end_src
 
-## koala
-
+* koala
 Round fluffy ears set wide apart.
 
-```text
+#+begin_src text
  _____
 | Hi! |
  -----
@@ -203,13 +183,12 @@ Round fluffy ears set wide apart.
          \  (oo)
              (__)
              u    u
-```
+#+end_src
 
-## tiger
+* tiger
+Same silhouette as =cat=, marked out by a row of stripe flourishes below.
 
-Same silhouette as `cat`, marked out by a row of stripe flourishes below.
-
-```text
+#+begin_src text
  _____
 | Hi! |
  -----
@@ -217,13 +196,12 @@ Same silhouette as `cat`, marked out by a row of stripe flourishes below.
          \  (oo )~
               ><
             =^=^=^=^=
-```
+#+end_src
 
-## lion
-
+* lion
 A shaggy mane framing the face on both sides.
 
-```text
+#+begin_src text
  _____
 | Hi! |
  -----
@@ -231,13 +209,12 @@ A shaggy mane framing the face on both sides.
          \  (oo )
               ><
             (\(   )/)
-```
+#+end_src
 
-## panda
-
+* panda
 Squared-off ears and black-and-white patches.
 
-```text
+#+begin_src text
  _____
 | Hi! |
  -----
@@ -245,13 +222,12 @@ Squared-off ears and black-and-white patches.
          \  (oo)
              (__)
              u    u
-```
+#+end_src
 
-## dog
-
+* dog
 Floppy ears and a wagging-tongue mouth.
 
-```text
+#+begin_src text
  _____
 | Hi! |
  -----
@@ -259,13 +235,12 @@ Floppy ears and a wagging-tongue mouth.
          \  (oo )
               ><
              u ~ u
-```
+#+end_src
 
-## wolf
-
+* wolf
 Pointed ears and a howling, open-mouthed jaw.
 
-```text
+#+begin_src text
  _____
 | Hi! |
  -----
@@ -273,13 +248,12 @@ Pointed ears and a howling, open-mouthed jaw.
          \  (oo   )
               \  /
                ---
-```
+#+end_src
 
-## turtle
-
+* turtle
 A domed shell over a small peeking head.
 
-```text
+#+begin_src text
  _____
 | Hi! |
  -----
@@ -287,13 +261,12 @@ A domed shell over a small peeking head.
          \  /(oo)\
              (     )
               ^^  ^^
-```
+#+end_src
 
-## frog
-
+* frog
 Eyes bulge above the waterline; the tongue sits in a wide, flat mouth.
 
-```text
+#+begin_src text
  _____
 | Hi! |
  -----
@@ -301,13 +274,12 @@ Eyes bulge above the waterline; the tongue sits in a wide, flat mouth.
          \   (    )
               /      \
              ^        ^
-```
+#+end_src
 
-## hedgehog
-
+* hedgehog
 A row of back spikes in place of fur.
 
-```text
+#+begin_src text
  _____
 | Hi! |
  -----
@@ -315,13 +287,12 @@ A row of back spikes in place of fur.
          \  (oo )>
               ><
              ^ ^ ^ ^
-```
+#+end_src
 
-## squirrel
-
+* squirrel
 Small ears and a bushy tail curled up beside the body.
 
-```text
+#+begin_src text
  _____
 | Hi! |
  -----
@@ -329,26 +300,24 @@ Small ears and a bushy tail curled up beside the body.
          \  (oo )
               ><  @
              ^    ^ \_/
-```
+#+end_src
 
-## bat
-
+* bat
 Folded wings frame the face instead of ears.
 
-```text
+#+begin_src text
  _____
 | Hi! |
  -----
         \  /\ oo /\
          \ ((    ))
              \/    \/
-```
+#+end_src
 
-## unicorn
-
+* unicorn
 A single spiraled horn above the face.
 
-```text
+#+begin_src text
  _____
 | Hi! |
  -----
@@ -356,13 +325,12 @@ A single spiraled horn above the face.
          \  (oo )^
              (__)
              u    u
-```
+#+end_src
 
-## octopus
-
+* octopus
 A round head over a fan of trailing tentacles.
 
-```text
+#+begin_src text
  _____
 | Hi! |
  -----
@@ -370,13 +338,12 @@ A round head over a fan of trailing tentacles.
          \ ( oo  )
            '-.-.-.-.-'
             ) ) ) ) )
-```
+#+end_src
 
-## crab
-
+* crab
 Two raised claws over a low, wide body.
 
-```text
+#+begin_src text
  _____
 | Hi! |
  -----
@@ -384,13 +351,12 @@ Two raised claws over a low, wide body.
          \ <     >
              /    \
             ^^     ^^
-```
+#+end_src
 
-## bee
-
+* bee
 Rounded double-loop wings above a striped body.
 
-```text
+#+begin_src text
  _____
 | Hi! |
  -----
@@ -398,13 +364,12 @@ Rounded double-loop wings above a striped body.
          \  ((oo))~
             \==/
              ^^^^
-```
+#+end_src
 
-## skull
-
+* skull
 Empty eye sockets and a bared row of teeth.
 
-```text
+#+begin_src text
  _____
 | Hi! |
  -----
@@ -412,4 +377,4 @@ Empty eye sockets and a bared row of teeth.
          \   |oo|
               ||
               '-"-'
-```
+#+end_src

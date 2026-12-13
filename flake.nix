@@ -5,7 +5,13 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     cl-nix-forge = {
-      url = "github:nerima-lisp/cl-nix-forge/v0.5.0";
+      url = "github:nerima-lisp/cl-nix-forge/v0.8.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.orgsite.follows = "orgsite";
+    };
+
+    orgsite = {
+      url = "github:nerima-lisp/orgsite/v0.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -51,6 +57,7 @@
       self,
       nixpkgs,
       cl-nix-forge,
+      orgsite,
       cl-weave,
       cl-tty-kit,
       cl-codec-kit,
@@ -147,7 +154,9 @@
         installSource = true;
       };
 
+      # orgsite validates links and navigation in the checks.docs gate.
       docs.root = ./docs;
+      docs.orgsite = orgsite;
 
       treefmt.evalModule = treefmt-nix.lib.evalModule;
 
@@ -402,8 +411,8 @@
               documents = lib.fileset.toSource {
                 root = ./.;
                 fileset = lib.fileset.unions [
-                  ./README.md
-                  (lib.fileset.fileFilter (file: file.hasExt "md") ./docs/src)
+                  ./README.org
+                  (lib.fileset.fileFilter (file: file.hasExt "org") ./docs/src)
                 ];
               };
             in
@@ -416,12 +425,12 @@
                 set -euo pipefail
                 export LC_ALL=C
 
-                readme="$documents/README.md"
-                index="$documents/docs/src/index.md"
-                started="$documents/docs/src/getting-started.md"
-                chars="$documents/docs/src/guide/characters.md"
-                examples="$documents/docs/src/guide/examples.md"
-                api="$documents/docs/src/reference/api.md"
+                readme="$documents/README.org"
+                index="$documents/docs/src/index.org"
+                started="$documents/docs/src/getting-started.org"
+                chars="$documents/docs/src/guide/characters.org"
+                examples="$documents/docs/src/guide/examples.org"
+                api="$documents/docs/src/reference/api.org"
 
                 for document in "$readme" "$index" "$started" "$chars" "$examples" "$api"; do
                   if [ ! -f "$document" ]; then
@@ -451,35 +460,35 @@
                 fi
                 printf 'G1-G3 ok: --list is the authority, N=%s distinct names\n' "$n"
 
-                grep -oE '^## [a-z][a-z0-9-]*$' "$chars" | cut -c4- > headings.txt || true
+                grep -oE '^\* [a-z][a-z0-9-]*$' "$chars" | cut -c3- > headings.txt || true
                 headings=$(grep -c . headings.txt || true)
                 if [ "$headings" -lt 1 ]; then
-                  printf 'G4 FAILED: no character headings matched ^## [a-z][a-z0-9-]*$.\n' >&2
+                  printf 'G4 FAILED: no top-level character headings matched the gallery pattern.\n' >&2
                   exit 1
                 fi
 
                 sort -u headings.txt > headings.sorted
                 headingsDistinct=$(grep -c . headings.sorted || true)
                 if [ "$headingsDistinct" -ne "$headings" ]; then
-                  printf 'G5 FAILED: characters.md has %s character headings but only %s distinct. Duplicated:\n' "$headings" "$headingsDistinct" >&2
+                  printf 'G5 FAILED: characters.org has %s character headings but only %s distinct. Duplicated:\n' "$headings" "$headingsDistinct" >&2
                   sort headings.txt | uniq -d >&2
                   exit 1
                 fi
 
                 if ! cmp -s headings.sorted names.sorted; then
-                  printf 'G6 FAILED: the gallery in docs/src/guide/characters.md and `cl-cowsay --list` disagree.\n' >&2
-                  printf '  has a ## heading in characters.md but is NOT in --list:\n' >&2
+                  printf 'G6 FAILED: the gallery in docs/src/guide/characters.org and `cl-cowsay --list` disagree.\n' >&2
+                  printf '  has a * heading in characters.org but is NOT in --list:\n' >&2
                   comm -23 headings.sorted names.sorted >&2
-                  printf '  is in --list but has NO ## heading in characters.md:\n' >&2
+                  printf '  is in --list but has NO * heading in characters.org:\n' >&2
                   comm -13 headings.sorted names.sorted >&2
                   exit 1
                 fi
                 printf 'G4-G6 ok: %s gallery headings match the %s names\n' "$headings" "$n"
 
-                perl -ne 'if (/^### `list-characters`\s*$/) { $inside = 1; next }
-                          if ($inside && /^#{1,3} /) { $inside = 0 }
+                perl -ne 'if (/^\*\* =list-characters=\s*$/) { $inside = 1; next }
+                          if ($inside && /^\*{1,3} /) { $inside = 0 }
                           print if $inside' "$api" > api-section.txt
-                grep -oE '`"[a-z][a-z0-9-]*"`' api-section.txt | tr -d '`"' > api-names.txt || true
+                grep -oE '="[a-z][a-z0-9-]*"=' api-section.txt | tr -d '="' > api-names.txt || true
                 apiNames=$(grep -c . api-names.txt || true)
                 if [ "$apiNames" -lt 1 ]; then
                   printf 'G7 FAILED: no character names found in the list-characters API section.\n' >&2
@@ -489,20 +498,20 @@
                 sort -u api-names.txt > api-names.sorted
                 apiDistinct=$(grep -c . api-names.sorted || true)
                 if [ "$apiDistinct" -ne "$apiNames" ]; then
-                  printf 'G7b FAILED: the `list-characters` section of docs/src/reference/api.md lists %s names but only %s distinct. Duplicated:\n' "$apiNames" "$apiDistinct" >&2
+                  printf 'G7b FAILED: the `list-characters` section of docs/src/reference/api.org lists %s names but only %s distinct. Duplicated:\n' "$apiNames" "$apiDistinct" >&2
                   sort api-names.txt | uniq -d >&2
                   exit 1
                 fi
 
                 if ! cmp -s api-names.sorted names.sorted; then
-                  printf 'G8 FAILED: the hand-written list in docs/src/reference/api.md and `cl-cowsay --list` disagree.\n' >&2
-                  printf '  listed in api.md but NOT in --list:\n' >&2
+                  printf 'G8 FAILED: the hand-written list in docs/src/reference/api.org and `cl-cowsay --list` disagree.\n' >&2
+                  printf '  listed in api.org but NOT in --list:\n' >&2
                   comm -23 api-names.sorted names.sorted >&2
-                  printf '  is in --list but NOT listed in api.md:\n' >&2
+                  printf '  is in --list but NOT listed in api.org:\n' >&2
                   comm -13 api-names.sorted names.sorted >&2
                   exit 1
                 fi
-                printf 'G7-G8 ok: %s names hand-listed in api.md match\n' "$apiNames"
+                printf 'G7-G8 ok: %s names hand-listed in api.org match\n' "$apiNames"
 
                 assertCount() {
                   label="$1"; document="$2"; pattern="$3"; pinned="$4"
@@ -531,12 +540,12 @@
                 }
 
                 rm -f checked.txt
-                assertCount "README.md"         "$readme"   '[0-9]+ (original|built-in)' 2
-                assertCount "index.md"          "$index"    '[0-9]+ (original|built-in)' 2
-                assertCount "getting-started.md" "$started" '[0-9]+ (original|built-in)' 1
-                assertCount "characters.md"     "$chars"    'All [0-9]+ are original'    1
-                assertCount "examples.md"       "$examples" 'all [0-9]+ look like'       1
-                assertCount "api.md"            "$api"      'Ships with [0-9]+'          1
+                assertCount "README.org"         "$readme"   '[0-9]+ (original|built-in)' 2
+                assertCount "index.org"          "$index"    '[0-9]+ (original|built-in)' 2
+                assertCount "getting-started.org" "$started" '[0-9]+ (original|built-in)' 1
+                assertCount "characters.org"     "$chars"    'All [0-9]+ are original'    1
+                assertCount "examples.org"       "$examples" 'all [0-9]+ look like'       1
+                assertCount "api.org"            "$api"      'Ships with [0-9]+'          1
 
                 export COUNT_CLAIM_RE='(?<![0-9,.])[0-9]+(?![0-9,.])\s+(?:original|built-in|characters?\b)|\ball\s+[0-9]+\b|\bShips\s+with\s+[0-9]+'
                 countClaimHits() {
