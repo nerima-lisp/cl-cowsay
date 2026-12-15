@@ -16,12 +16,12 @@
     };
 
     cl-weave = {
-      url = "github:nerima-lisp/cl-weave/v1.3.0";
+      url = "github:nerima-lisp/cl-weave/v1.7.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     cl-tty-kit = {
-      url = "github:nerima-lisp/cl-tty-kit/v1.5.0";
+      url = "github:nerima-lisp/cl-tty-kit/v1.10.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -31,13 +31,13 @@
     };
 
     cl-cli = {
-      url = "github:nerima-lisp/cl-cli/v1.3.0";
+      url = "github:nerima-lisp/cl-cli/v1.5.0";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.cl-host-kit.follows = "cl-host-kit";
     };
 
     paredit-cli = {
-      url = "github:nerima-lisp/paredit-cli/v1.5.0";
+      url = "github:nerima-lisp/paredit-cli/v1.7.5";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
